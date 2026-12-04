@@ -1,25 +1,23 @@
-class Solution(object):
-    def maxProfit(self, prices):
-        """
-        :type prices: List[int]
-        :rtype: int
-        """
-        minimum = prices[0]
-        profit = 0
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
 
-        for price in prices:
-            if price < minimum:
-                minimum = price
-            else:
-                new_profit = price - minimum
+        min_price = prices[0]
+        max_profit = 0
 
-                if new_profit > profit:
-                    profit = new_profit
+        for i in range(1, len(prices)):
 
-        return profit
-            
-            
+            # 1. Calculate potential profit
+            profit = prices[i] - min_price
         
+
+            # 2. Update maximum profit
+            max_profit = max(max_profit, profit)
+
+            # 3. Update minimum price
+            min_price = min(prices[i], min_price )
+
+
+        return max_profit
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
