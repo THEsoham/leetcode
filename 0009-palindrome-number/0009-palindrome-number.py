@@ -1,17 +1,11 @@
 class Solution(object):
     def isPalindrome(self, x):
-        """
-        :type x: int
-        :rtype: bool
-        """
-        if x < 0:
-            return False
+        if str(x) == str(x)[::-1]:
+            return True
         else:
-            l1 = []
-            for i in str(x):
-                l1.append(i)
-            if l1 == l1[::-1]:
-                return True
-            else:
-                 return False
+            return False
         
+
+# Synced seamlessly with LeetHub Pro
+# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
